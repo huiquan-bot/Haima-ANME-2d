@@ -1,31 +1,16 @@
-# Study scripts
+# Analysis inputs and outputs
 
-Use a numbered directory for each step as the original scripts are added. Retain script filenames when other files depend on them. Record the exact commands in [workflow.sh](../workflow.sh).
+The six analyses in the [workflow overview](../README.md#pipeline-steps) use different subsets of the Haima libraries. Community profiling covers both sampling years. Genome reconstruction, metabolic profiling and population genomics use the 2018 libraries.
 
-| Suggested directory | Input | Expected product |
+| Analysis | Inputs | Outputs |
 | --- | --- | --- |
-| `01_geochemistry/` | Core metadata and measurements | Depth profiles and matched sample table |
-| `02_read_qc/` | Paired reads | Filtered reads and QC summary |
-| `03_ssu_profiles/` | Filtered reads and SSU references | Taxon counts and within-sample percentages |
-| `04_genome_recovery/` | 2018 reads grouped by core | Nonredundant MAGs and quality table |
-| `05_genome_profiles/` | MAGs, marker proteins and mapped reads | Genome trees and iTOL tracks |
-| `06_anme_phylogeny/` | ANME-2d and reference sequences | Alignments, trees and AAI matrix |
-| `07_molecular_dating/` | Alignment, topology, calibrations and control files | Posterior ages and dated tree |
-| `08_pathways/` | DiTing pathway abundance table | Scaled values, row maxima and heatmaps |
-| `09_population_genomics/` | MAG–sample observations | Mixed-model tests, diagnostics and boxplots |
+| 1. Read processing and MAG reconstruction | Paired reads and core assignments | Quality-filtered reads, 331 representative MAGs and genome quality estimates |
+| 2. SSU rRNA gene-based community profiling | Filtered reads from 25 libraries and SILVA 138.1 | Taxon counts and relative abundances within Archaea and within prokaryotes |
+| 3. Phylogenetic and comparative genomic analyses | MAGs, sample-level TPM estimates, 16S rRNA gene sequences and reference genomes | Community trees, abundance tracks, ANME phylogenies and a pairwise AAI matrix |
+| 4. Divergence-time estimation | Marker protein alignment, tree topology and calibration constraints | Posterior node ages and a dated tree |
+| 5. Community metabolic profiling | Filtered reads from 12 libraries and DiTing pathway estimates | Relative pathway profiles and unscaled row maxima |
+| 6. Population genomic analyses | Reads from 12 libraries and 17 ANME MAGs | MAG–sample metrics, lineage tests and sensitivity analyses |
 
-## Per-script documentation
+## Code in this repository
 
-Copy this block into each analysis directory and replace the bracketed fields.
-
-```markdown
-### [Script name and figure panels]
-
-- Purpose — [analysis or transformation]
-- Environment — [software versions and dependencies]
-- Inputs — [file paths, column definitions and units]
-- Command — [exact command from the repository root]
-- Outputs — [filenames and expected contents]
-- Verification — [reference values or other checks]
-- Runtime — [measured time and hardware]
-```
+[relative_abundance.R](../examples/relative_abundance.R) converts per-sample SSU counts into two ANME-2d percentages. [workflow.sh](../workflow.sh) runs this calculation and provides an automated check against the [expected output](../examples/expected.tsv). See the [run guide](../docs/SETUP.md) for input requirements and usage.

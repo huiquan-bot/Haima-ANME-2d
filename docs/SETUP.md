@@ -1,28 +1,42 @@
-# Installation and use
+# ANME-2d abundance calculation
 
-## Abundance example
+## Requirements
 
-The example requires only base R. Install [R](https://cran.r-project.org/) and check that `Rscript --version` works in your terminal. No package installation or specialised hardware is needed for this example.
+Install [R](https://cran.r-project.org/) and check that `Rscript --version` works in your terminal. The calculation uses base R and runs on a desktop computer without additional R packages or reference databases. The optional [shell wrapper](../workflow.sh) requires Bash.
 
-From the repository root, run
+## Run the example
+
+From the repository root, run the R script on the [synthetic count table](../examples/counts.tsv).
 
 ```sh
-Rscript examples/relative_abundance.R examples/counts.tsv > observed.tsv
+Rscript examples/relative_abundance.R examples/counts.tsv
 ```
 
-Compare the three rows in `observed.tsv` with [the expected table](../examples/expected.tsv). Values are percentages. The script assigns `NA` when a denominator is zero.
+The output is a tab-separated table with one row per sample. Compare it with [expected.tsv](../examples/expected.tsv), or use Bash to run and check the example automatically.
 
-To use your own count table, replace `examples/counts.tsv` with a tab-separated file containing one row per sample. Use a unique identifier in `sample` and nonnegative integer counts in `anme2d`, `archaea` and `bacteria`. Include ANME-2d in the archaeal total.
+```sh
+bash workflow.sh --check
+```
 
-## Study workflows
+A successful check prints `Example output matches examples/expected.tsv.` and exits with status 0.
 
-Add one entry per analysis environment when the archived scripts have been checked. Record installation and run times separately for the small demo and the complete workflow.
+## Use your own counts
 
-| Documentation | Information to add |
+Prepare a tab-separated file with one header row and one record per sample.
+
+| Column | Contents |
 | --- | --- |
-| System | Tested OS and version, CPU, memory, storage and any special hardware |
-| Dependencies | Exact package versions, reference releases and environment files |
-| Installation | Commands from a clean environment and measured installation time |
-| Demo | Command, input path, expected files, validation checks and run time |
-| Study data | How to obtain inputs and replace example paths with study paths |
-| Reproduction | Figure panels, software-generated outputs and manual layout steps |
+| `sample` | Unique sample identifier |
+| `anme2d` | Reads assigned to ANME-2d |
+| `archaea` | All archaeal reads, including ANME-2d |
+| `bacteria` | All bacterial reads |
+
+Use nonnegative integer counts. The ANME-2d count must be no larger than the archaeal count. Run the following command from the repository root with your table saved as `counts.tsv`.
+
+```sh
+Rscript examples/relative_abundance.R counts.tsv > observed.tsv
+```
+
+The output columns `anme2d_pct_archaea` and `anme2d_pct_prokaryotes` give percentages on a 0–100 scale. A zero denominator produces `NA`. For example, `demo_C` has no archaeal reads and 75 bacterial reads, so its two results are `NA` and 0%.
+
+The [Bash wrapper](../workflow.sh) runs the same calculation. Use `bash workflow.sh` for the example or `bash workflow.sh counts.tsv` for your own table.
