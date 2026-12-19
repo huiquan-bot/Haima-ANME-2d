@@ -1,0 +1,22 @@
+# Local analysis inputs and outputs
+/raw_data/
+/results/
+/observed.tsv
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.cram
+
+# Local sessions and credentials
+.Rhistory
+.RData
+.Rproj.user/
+.Renviron
+.env
+.env.*
+__pycache__/
+.venv/
+.DS_Store
+Thumbs.db
