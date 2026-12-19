@@ -14,3 +14,11 @@ The six analyses in the [workflow overview](../README.md#pipeline-steps) use dif
 ## Code in this repository
 
 [relative_abundance.R](../examples/relative_abundance.R) converts per-sample SSU counts into two ANME-2d percentages. [workflow.sh](../workflow.sh) runs this calculation and provides an automated check against the [expected output](../examples/expected.tsv). See the [run guide](../docs/SETUP.md) for input requirements and usage.
+
+[aai_matrix.py](aai_matrix.py) converts the tab-separated summary from CompareM 0.1.2 into a symmetric matrix of mean amino acid identities. It uses only the Python 3 standard library. From the repository root, run
+
+```sh
+python3 scripts/aai_matrix.py comparem_results/aai/aai_summary.tsv > AAI_mean_matrix.tsv
+```
+
+The input must include the header fields `#Genome A`, `Genome B` and `Mean AAI`. Supply one record per unordered pair. The script checks for duplicate pairs, missing comparisons among the listed genomes and values outside 0–100%. It orders the genome identifiers alphabetically and writes the matrix to standard output.
