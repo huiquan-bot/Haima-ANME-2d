@@ -83,27 +83,7 @@ Summarise carbon, nitrogen and sulfur pathways from DiTing output. For each row,
 
 Use inStrain profiles to compare linkage disequilibrium (D′), pN/pS and SNV density across five ANME lineages. Retain MAG–sample pairs with mean coverage ≥10× for the primary analysis and ≥5× for the sensitivity analysis. Fit mixed-effects models with lineage as a fixed effect and crossed random intercepts for MAG and sample.
 
-## Figure index
 
-| Figure | Analysis | Steps |
-| --- | --- | --- |
-| Fig. 1 | Geochemistry, community profiles and both ANME-2d percentages | 1–3 |
-| Fig. 2 | Genome phylogenies, quality and abundance | 4–5 |
-| Fig. 3 | 16S rRNA gene and genome phylogenies | 6 |
-| Fig. 4 | Carbon, nitrogen and sulfur pathway profiles | 8 |
-| Fig. 5 | Population genomic variation at ≥10× coverage | 9 |
-| Fig. S1 | Sedimentary organic carbon, nitrogen and stable isotopes | 1 |
-| Fig. S2 | Archaeal, bacterial and combined community composition | 2–3 |
-| Fig. S3 | Pairwise amino acid identity | 6 |
-| Fig. S4 | Population genomic variation at ≥5× coverage | 9 |
-| Fig. S5 | Time-calibrated archaeal phylogeny | 7 |
 
-## Data access
 
-| Dataset | Identifier | Sample key |
-| --- | --- | --- |
-| Metagenomic reads | [PRJNA1554010](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1554010) | Supplementary Table S1 |
-| 2018 genome assemblies | [PRJEB129291](https://www.ebi.ac.uk/ena/browser/view/PRJEB129291) | Supplementary Table S4 |
-| Reference genomes and sequences | Individual accessions | Supplementary Table S5 |
 
-<!-- Before release, add the verified links to the study input tables, the citation and the authors' chosen software licence. -->
