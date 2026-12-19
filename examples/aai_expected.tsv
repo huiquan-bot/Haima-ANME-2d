@@ -1,0 +1,4 @@
+genome	demo_A	demo_B	demo_C
+demo_A	100	91.25	78.5
+demo_B	91.25	100	80.75
+demo_C	78.5	80.75	100

@@ -1,0 +1,4 @@
+#Genome A	Genome B	Mean AAI
+demo_B	demo_A	91.25
+demo_A	demo_C	78.5
+demo_C	demo_B	80.75
